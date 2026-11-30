@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11141b">
+  <title>Ruang Layanan — Permintaan Internal</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div id="loading-screen" class="loading-screen" role="status" aria-live="polite">
+    <span class="brand-mark">RL</span>
+    <strong>Ruang Layanan</strong>
+    <span class="spinner" aria-hidden="true"></span>
+    <span class="loading-copy">Menyiapkan ruang kerja…</span>
+  </div>
+
+  <section id="login-screen" class="login-shell" hidden>
+    <div class="login-card">
+      <div class="brand"><span class="brand-mark">RL</span><span>Ruang Layanan</span></div>
+      <p class="eyebrow">DEMO FULL-STACK</p>
+      <h1>Masuk ke ruang kerja</h1>
+      <p class="muted">Kelola permintaan layanan internal dalam satu alur.</p>
+      <form id="login-form" class="form-stack">
+        <label>Username<input name="username" autocomplete="username" required maxlength="80" placeholder="Masukkan username"></label>
+        <label>Password<span class="password-field"><input id="password-input" name="password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Masukkan password"><button id="password-toggle" class="password-toggle" type="button" aria-label="Tampilkan password" aria-pressed="false">Lihat</button></span></label>
+        <button class="button primary" type="submit">Masuk</button>
+        <p id="login-error" class="form-error" role="alert" hidden></p>
+      </form>
+      <div class="demo-access">
+        <p class="demo-label">Akun untuk mencoba</p>
+        <button class="demo-button" type="button" data-demo="nadia" aria-pressed="false"><strong>Nadia · Pemohon</strong><span>Lihat pengajuan Nadia</span></button>
+        <button class="demo-button" type="button" data-demo="budi" aria-pressed="false"><strong>Budi · Pemohon</strong><span>Lihat pengajuan Budi</span></button>
+        <button class="demo-button" type="button" data-demo="reviewer" aria-pressed="false"><strong>Petugas</strong><span>Tinjau semua pengajuan</span></button>
+      </div>
+      <p class="login-foot">Akun dikelola secara internal. Pilih akun demo untuk mengisi formulir.</p>
+    </div>
+  </section>
+
+  <div id="app-screen" hidden>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">RL</span><span>Ruang Layanan</span><span class="topbar-divider"></span><span class="topbar-caption">Permintaan internal</span></div>
+      <div class="user-menu"><span class="user-avatar" id="user-avatar">U</span><span class="user-name" id="user-name"></span><span class="role-badge" id="user-role"></span><button id="logout-button" class="button quiet" type="button">Keluar</button></div>
+    </header>
+
+    <main class="page">
+      <section class="page-heading">
+        <div><p class="eyebrow">PUSAT LAYANAN</p><h1 id="welcome-title">Permintaan layanan</h1><p class="muted" id="welcome-copy">Pantau pengajuan dan tindak lanjutnya.</p></div>
+        <button id="new-request-button" class="button primary" type="button">+ Ajukan permintaan</button>
+      </section>
+
+      <section class="stats" aria-label="Ringkasan permintaan">
+        <article class="stat-card stat-total"><span class="stat-label">Semua permintaan</span><strong id="count-all">0</strong><span class="stat-detail">Seluruh tiket tercatat</span><span class="stat-mark mark-purple">≡</span></article>
+        <article class="stat-card stat-pending"><span class="stat-label" id="pending-label">Menunggu ditinjau</span><strong id="count-pending">0</strong><span class="stat-detail" id="pending-detail">Perlu tindak lanjut</span><span class="stat-mark mark-amber">◷</span></article>
+        <article class="stat-card stat-approved"><span class="stat-label">Disetujui</span><strong id="count-approved">0</strong><span class="stat-detail">Keputusan selesai</span><span class="stat-mark mark-green">✓</span></article>
+        <article class="stat-card stat-rejected"><span class="stat-label">Ditolak</span><strong id="count-rejected">0</strong><span class="stat-detail">Lihat catatan keputusan</span><span class="stat-mark mark-red">×</span></article>
+      </section>
+
+      <section class="list-panel">
+        <div class="list-heading">
+          <div><h2>Daftar permintaan</h2><p class="muted" id="list-caption">Lihat status dan detail permintaan.</p></div>
+          <div class="list-tools">
+            <label class="search-field"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Cari judul, deskripsi, atau ID…" aria-label="Cari permintaan"><kbd>/</kbd></label>
+            <select id="category-filter" class="toolbar-select" aria-label="Filter kategori"><option value="">Semua kategori</option><option>IT &amp; Perangkat</option><option>Fasilitas</option><option>Administrasi</option><option>Lainnya</option></select>
+            <select id="urgency-filter" class="toolbar-select" aria-label="Filter urgensi"><option value="">Semua urgensi</option><option value="normal">Normal</option><option value="urgent">Mendesak</option></select>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <div class="filters" role="group" aria-label="Filter status">
+            <button class="filter-button active" data-filter="all" type="button" aria-pressed="true">Semua <span id="tab-all">0</span></button>
+            <button class="filter-button" data-filter="submitted" type="button" aria-pressed="false">Menunggu <span id="tab-submitted">0</span></button>
+            <button class="filter-button" data-filter="approved" type="button" aria-pressed="false">Disetujui <span id="tab-approved">0</span></button>
+            <button class="filter-button" data-filter="rejected" type="button" aria-pressed="false">Ditolak <span id="tab-rejected">0</span></button>
+            <button class="filter-button" data-filter="cancelled" type="button" aria-pressed="false">Dibatalkan <span id="tab-cancelled">0</span></button>
+          </div>
+          <button id="export-button" class="button quiet export-button" type="button" hidden>Unduh CSV</button>
+        </div>
+        <div class="list-loading" id="list-loading" hidden><span class="spinner" aria-hidden="true"></span>Memuat permintaan…</div>
+        <div class="table-wrap" id="table-wrap">
+          <table>
+            <thead><tr><th>Permintaan</th><th class="requester-column">Pemohon</th><th>Dibuat</th><th>Urgensi</th><th>Status</th><th><span class="sr-only">Detail</span></th></tr></thead>
+            <tbody id="request-rows"></tbody>
+          </table>
+          <div id="empty-state" class="empty-state" hidden><span class="empty-icon">⌕</span><strong id="empty-title">Belum ada permintaan di sini</strong><p id="empty-copy">Permintaan yang kamu buat akan muncul di sini.</p><button id="empty-reset" class="button quiet" type="button" hidden>Hapus pencarian dan filter</button></div>
+        </div>
+        <div id="app-error" class="app-error page-error" role="alert" hidden><span id="app-error-message"></span><button id="retry-load" class="button quiet" type="button">Coba lagi</button></div>
+      </section>
+      <footer class="page-footer">Demo alur pengajuan dan persetujuan · Data disimpan di database lokal</footer>
+    </main>
+  </div>
+
+  <dialog id="request-dialog" class="dialog">
+    <form id="request-form" class="dialog-card" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">PENGAJUAN BARU</p><h2>Buat permintaan</h2></div><button class="icon-button" type="button" data-close="request-dialog" aria-label="Tutup">×</button></div>
+      <label>Judul permintaan<input name="title" required minlength="5" maxlength="120" placeholder="Contoh: Akses aplikasi laporan"></label>
+      <div class="form-grid">
+        <label>Kategori<select name="category" required><option value="">Pilih kategori</option><option>IT &amp; Perangkat</option><option>Fasilitas</option><option>Administrasi</option><option>Lainnya</option></select></label>
+        <label>Urgensi<select name="urgency" required><option value="normal">Normal</option><option value="urgent">Mendesak</option></select></label>
+      </div>
+      <label>Jelaskan kebutuhan<textarea name="description" required minlength="10" maxlength="2000" rows="4" placeholder="Ceritakan apa yang dibutuhkan dan kapan diperlukan"></textarea><span class="field-hint">10–2.000 karakter</span></label>
+      <p class="dialog-error" id="request-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button class="button quiet" type="button" data-close="request-dialog">Batal</button><button class="button primary" type="submit">Kirim permintaan</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="detail-dialog" class="dialog">
+    <section class="dialog-card detail-card">
+      <div class="dialog-heading"><div><p class="eyebrow">DETAIL PERMINTAAN</p><h2 id="detail-title">Permintaan</h2></div><button class="icon-button" type="button" data-close="detail-dialog" aria-label="Tutup">×</button></div>
+      <div id="detail-meta" class="detail-meta"></div>
+      <p id="detail-description" class="detail-description"></p>
+      <div id="decision-note" class="decision-note" hidden></div>
+      <section class="timeline-section"><h3>Riwayat aktivitas</h3><ol id="event-list" class="timeline"></ol></section>
+      <div id="requester-actions" class="requester-actions" hidden>
+        <button id="cancel-request-button" class="button danger" type="button" hidden>Batalkan permintaan</button>
+        <button id="resubmit-request-button" class="button primary" type="button" hidden>Ajukan ulang</button>
+      </div>
+      <form id="decision-form" class="decision-form" hidden>
+        <label>Catatan petugas <span class="field-hint">Alasan penolakan minimal 10 karakter</span><textarea name="note" maxlength="500" rows="3" placeholder="Tulis keputusan atau alasan"></textarea><span class="field-hint" id="decision-note-count" aria-live="polite">0/10 karakter</span></label>
+        <p class="dialog-error" id="decision-error" role="alert" hidden></p>
+        <div class="dialog-actions"><button id="reject-intent" class="button danger" type="button">Tolak</button><button id="reject-cancel" class="button quiet" type="button" hidden>Ubah keputusan</button><button class="button danger" type="button" data-decision="rejected" hidden disabled>Konfirmasi penolakan</button><button class="button primary" type="button" data-decision="approved">Setujui</button></div>
+      </form>
+    </section>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
