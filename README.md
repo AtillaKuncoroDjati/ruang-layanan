@@ -4,6 +4,14 @@ Ruang Layanan adalah demo aplikasi internal untuk mengelola permintaan dari awal
 
 Proyek ini dibuat sebagai latihan full-stack yang kecil dan bisa dijalankan di komputer sendiri tanpa layanan berbayar.
 
+> **Status: masih dalam tahap pengembangan.** Fitur dan tampilan dapat berubah. Gunakan data demo; jangan masukkan informasi pribadi atau data sungguhan.
+
+## Pratinjau aplikasi
+
+Berikut tampilan dashboard petugas dengan data demo:
+
+![Pratinjau dashboard Ruang Layanan](docs/tampilan-dashboard.svg)
+
 ## Jalankan
 
 **Kebutuhan:** Node.js 24 atau lebih baru. Database SQLite tersedia melalui Node.js; tidak perlu memasang layanan database terpisah.
