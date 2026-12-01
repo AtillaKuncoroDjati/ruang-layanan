@@ -2,6 +2,10 @@
 
 Ruang Layanan adalah demo aplikasi internal untuk mengelola permintaan dari awal sampai keputusan. Pemohon mengirim kebutuhan, petugas meninjau, lalu setiap perubahan status tercatat di riwayat.
 
+## Kegunaan
+
+Aplikasi ini berguna untuk memusatkan permintaan bantuan internal, misalnya permintaan dukungan IT atau layanan administrasi. Pemohon dapat memantau status tanpa menanyakan ulang, sementara petugas bisa mengatur antrean, mencatat alasan keputusan, dan meninjau riwayat. Dengan begitu, permintaan lebih mudah dilacak dan tidak tercecer di banyak pesan atau catatan.
+
 Proyek ini dibuat sebagai latihan full-stack yang kecil dan bisa dijalankan di komputer sendiri tanpa layanan berbayar.
 
 > **Status: masih dalam tahap pengembangan.** Fitur dan tampilan dapat berubah. Gunakan data demo; jangan masukkan informasi pribadi atau data sungguhan.
